@@ -1,0 +1,39 @@
+SET NAMES utf8;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- Convert all tables to utf8
+ALTER TABLE activity_logs CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE brands CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE cart_items CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE carts CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE categories CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE notifications CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE order_items CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE orders CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE pet_profiles CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE product_images CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE products CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE reviews CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE roles CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE service_bookings CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE users CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE vouchers CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE wishlists CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+
+-- Clear old corrupted data
+DELETE FROM product_images;
+DELETE FROM products;
+DELETE FROM categories;
+DELETE FROM brands;
+DELETE FROM users;
+DELETE FROM roles;
+
+-- Reset auto increment
+ALTER TABLE brands AUTO_INCREMENT = 1;
+ALTER TABLE categories AUTO_INCREMENT = 1;
+ALTER TABLE products AUTO_INCREMENT = 1;
+ALTER TABLE product_images AUTO_INCREMENT = 1;
+ALTER TABLE roles AUTO_INCREMENT = 1;
+ALTER TABLE users AUTO_INCREMENT = 1;
+
+SET FOREIGN_KEY_CHECKS = 1;
